@@ -1,6 +1,5 @@
 package com.kirdow.wynnmacros.util;
 
-import com.kirdow.wynnmacros.Logger;
 import com.kirdow.wynnmacros.WynnMacros;
 import com.kirdow.wynnmacros.config.ConfigManager;
 import net.minecraft.block.*;
@@ -78,7 +77,7 @@ public class PlayerHelper {
         }
 
         if (closestEntity != null) {
-            Vec3d hitPos = closestEntity.getPos();
+            Vec3d hitPos = closestEntity.getEntityPos();
             return new EntityScanResult(closestEntity, hitPos);
         }
 
@@ -129,8 +128,8 @@ public class PlayerHelper {
         if (WynnHelper.isBow()) return false; // Because then this is being run for left click which isn't interact
         if (!ConfigManager.get().allowInteraction) return false;
 
-        if (isInteractableBlock(player, player.clientWorld)) return true;
-        if (isInteractableEntity(player, player.clientWorld)) return true;
+        if (isInteractableBlock(player, player.getEntityWorld())) return true;
+        if (isInteractableEntity(player, player.getEntityWorld())) return true;
 
         return false;
     }
@@ -138,24 +137,17 @@ public class PlayerHelper {
     private static boolean isEntityAbove(Vec3d pos, String text, double radius) {
         final String searchFor = text.toLowerCase();
 
-        try (ClientWorld world = WynnHelper.world()) {
-            return StreamSupport.stream(
-                            world.getEntities().spliterator(),
-                            false
-                    )
-                    .filter(p -> p.getPos().distanceTo(pos.add(0.0, 1.0, 0.0)) < radius)
-                    .anyMatch(p -> {
-                        if (!(p instanceof DisplayEntity.TextDisplayEntity entity)) return false;
-                        var name = MixinHelper.getText(entity);
-                        if (name == null) return false;
-                        var sName = name.getString();
-                        if (sName == null) return false;
-                        return sName.toLowerCase().contains(searchFor);
-                    });
-        } catch (IOException ex) {
-            Logger.exception(ex);
-            return false;
-        }
+        ClientWorld world = WynnHelper.world();
+        return StreamSupport.stream(world.getEntities().spliterator(), false)
+                .filter(p -> p.getEntityPos().distanceTo(pos.add(0.0, 1.0, 0.0)) < radius)
+                .anyMatch(p -> {
+                    if (!(p instanceof DisplayEntity.TextDisplayEntity entity)) return false;
+                    var name = MixinHelper.getText(entity);
+                    if (name == null) return false;
+                    var sName = name.getString();
+                    if (sName == null) return false;
+                    return sName.toLowerCase().contains(searchFor);
+                });
     }
 
     private static List<Class<?>> CLASSES;
