@@ -7,7 +7,6 @@
   ],
   "client": [
     "InGameHudAccessor",
-    "KeyBindingAccessor",
     "KeyBindingMixin",
     "TextDisplayEntityInvoker"
   ],

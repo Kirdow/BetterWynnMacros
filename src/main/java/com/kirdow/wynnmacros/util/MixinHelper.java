@@ -1,7 +1,6 @@
 package com.kirdow.wynnmacros.util;
 
 import com.kirdow.wynnmacros.mixin.InGameHudAccessor;
-import com.kirdow.wynnmacros.mixin.KeyBindingAccessor;
 import com.kirdow.wynnmacros.mixin.TextDisplayEntityInvoker;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
@@ -11,7 +10,7 @@ import net.minecraft.text.Text;
 public class MixinHelper {
 
     public static String getName(KeyBinding bind) {
-        return ((KeyBindingAccessor)bind).getKey();
+        return bind.getId();
     }
 
     public static Text getOverlayText() {
