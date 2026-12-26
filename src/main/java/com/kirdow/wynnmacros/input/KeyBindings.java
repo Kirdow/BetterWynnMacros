@@ -1,11 +1,13 @@
 package com.kirdow.wynnmacros.input;
 
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.util.Identifier;
 
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+import static com.kirdow.wynnmacros.WynnMacros.MOD_ID;
 import static com.kirdow.wynnmacros.WynnMacros.wildcard;
 
 public class KeyBindings {
@@ -17,8 +19,9 @@ public class KeyBindings {
     public static void init() {
         keySpells = new KeyBinding[keyDefaults.length];
         spellBinds = new SpellBinding[keyDefaults.length];
+        KeyBinding.Category category = KeyBinding.Category.create(Identifier.of(MOD_ID, "general"));
         for (int i = 0; i < keyDefaults.length; i++) {
-            KeyBinding bind = keySpells[i] = new KeyBinding(wildcard("key.<id>.spell." + (i + 1)), keyDefaults[i], wildcard("key.categories.<id>"));
+            KeyBinding bind = keySpells[i] = new KeyBinding(wildcard("key.<id>.spell." + (i + 1)), keyDefaults[i], category);
             spellBinds[i] = new SpellBinding(new KeyLock(bind), i);
         }
 

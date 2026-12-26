@@ -3,7 +3,7 @@
   "config.ktnwynnmacros.base.modname": "Better Wynn Macros",
 
   "_comment": "Key Bindings",
-  "key.categories.ktnwynnmacros": "Better Wynn Macros",
+  "key.category.ktnwynnmacros.general": "Better Wynn Macros",
   "key.ktnwynnmacros.spell.1": "1st Spell",
   "key.ktnwynnmacros.spell.2": "2nd Spell",
   "key.ktnwynnmacros.spell.3": "3rd Spell",
